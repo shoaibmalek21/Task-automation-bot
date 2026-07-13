@@ -27,6 +27,11 @@ def daily_summary():
 
 def parse_command(text):
     prompt = f"Convert this command to JSON: '{text}'"
+
+    '''
+        e.g,    “Show me pending reviews on the main repository.”
+                “Close issues labeled ‘shoaibmalek21’.”
+    '''
     r = openai.ChatCompletion.create(
         model="gpt-4-turbo",
         messages=[{"role": "user", "content": prompt}]
